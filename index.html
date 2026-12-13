@@ -2248,7 +2248,7 @@ window.EDC=(function(){try{const R=JSON.parse((document.getElementById('resultsd
   T.querySelector('.rstat').textContent='POLLS CLOSED AT 7 P.M. ✦ WAITING FOR THE COUNTY’S FIRST REPORT';
   T.querySelector('.rnote').innerHTML='The county’s first results, its count of mail and early in-person votes, usually post around 7:15 p.m. This page checks the county every minute and shows each new report a few minutes after it’s posted.'
    +(lt.length>2?' Before results, the voters’ electorate lean was <b>'+LT(lt[0])+'</b> (range '+LT(lt[1])+' to '+LT(lt[2])+') by voting history.':'');
-  T.querySelector('.rcalls').hidden=true;if(window.navBuild)window.navBuild()}
+  {const rc=T.querySelector('.rcalls');if(rc)rc.hidden=true}if(window.navBuild)window.navBuild()}
  const left=CLOSE-Date.now();if(left<=0)waiting();else if(left<2147483647)setTimeout(waiting,left);
  // the votes still expected shading was made before the polls closed
  const lab=()=>{const o=document.querySelector('#shsel option[value="rem"]');if(o)o.textContent='Votes expected (made before polls closed)'};
